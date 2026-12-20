@@ -1,0 +1,15 @@
+sources:
+  - name: raw
+    tables:
+      - name: transactions
+        config:
+          external_location: "read_parquet('raw/26_12_18_transactions.parquet')"
+      - name: expenses
+        config:
+          external_location: "read_parquet('raw/*_expenses.parquet')"
+      - name: incomes
+        config:
+          external_location: "read_parquet('raw/*_incomes.parquet')"
+      - name: transfers
+        config:
+          external_location: "read_parquet('raw/*_transfers.parquet')"
