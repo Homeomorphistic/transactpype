@@ -5,3 +5,29 @@ models:
         data_tests: [not_null]
       - name: transaction_amount
         data_tests: [not_null]
+
+  - name: stg_expenses
+    columns:
+      - name: transaction_date
+        data_tests: [not_null]
+      - name: transaction_amount
+        data_tests: [not_null]
+
+  - name: stg_incomes
+    columns:
+      - name: transaction_date
+        data_tests: [not_null]
+      - name: transaction_amount
+        data_tests: [not_null]
+
+  - name: stg_transfers
+    columns:
+      - name: transaction_date
+        data_tests: [not_null]
+      - name: outgoing_amount
+        data_tests: [not_null]
+      - name: incoming_amount
+        description: >
+          Amount received by the destination account, in the incoming currency.
+          Source header is mislabeled "Waluta w kwocie przychodzącej"; null for
+          same-currency transfers.
