@@ -1,9 +1,16 @@
 sources:
-  - name: raw
+  - name: legacy_budget
+    description: >
+      Previous version of this budgeting system, handled in Google Sheets.
     tables:
       - name: transactions
         config:
-          external_location: "read_parquet('raw/26_12_18_transactions.parquet')"
+          external_location: "read_parquet('raw/*_transactions.parquet')"
+  - name: mobile_app
+    description: >
+      Mobile app that keeps our records; files are exported from it into this
+      database.
+    tables:
       - name: expenses
         config:
           external_location: "read_parquet('raw/*_expenses.parquet')"

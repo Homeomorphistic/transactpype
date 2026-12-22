@@ -1,26 +1,26 @@
 models:
-  - name: stg_transactions
+  - name: stg_legacy_budget__transactions
     columns:
       - name: transaction_date
         data_tests: [not_null]
       - name: transaction_amount
         data_tests: [not_null]
 
-  - name: stg_expenses
+  - name: stg_mobile_app__expenses
     columns:
       - name: transaction_date
         data_tests: [not_null]
       - name: transaction_amount
         data_tests: [not_null]
 
-  - name: stg_incomes
+  - name: stg_mobile_app__incomes
     columns:
       - name: transaction_date
         data_tests: [not_null]
       - name: transaction_amount
         data_tests: [not_null]
 
-  - name: stg_transfers
+  - name: stg_mobile_app__transfers
     columns:
       - name: transaction_date
         data_tests: [not_null]

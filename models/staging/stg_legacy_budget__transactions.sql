@@ -1,6 +1,6 @@
 with source as (
 
-    select * from {{ source('raw', 'transactions') }}
+    select * from {{ source('legacy_budget', 'transactions') }}
 
 ),
 

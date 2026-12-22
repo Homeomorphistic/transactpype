@@ -1,6 +1,6 @@
 with source as (
 
-    select * from {{ source('raw', 'incomes') }}
+    select * from {{ source('mobile_app', 'incomes') }}
 
 ),
 
