@@ -5,7 +5,7 @@ sources:
     tables:
       - name: transactions
         config:
-          external_location: "read_parquet('raw/*_transactions.parquet')"
+          external_location: "read_parquet('raw/{{ target.name }}/*_transactions.parquet')"
   - name: mobile_app
     description: >
       Mobile app that keeps our records; files are exported from it into this
@@ -13,10 +13,10 @@ sources:
     tables:
       - name: expenses
         config:
-          external_location: "read_parquet('raw/*_expenses.parquet')"
+          external_location: "read_parquet('raw/{{ target.name }}/*_expenses.parquet')"
       - name: incomes
         config:
-          external_location: "read_parquet('raw/*_incomes.parquet')"
+          external_location: "read_parquet('raw/{{ target.name }}/*_incomes.parquet')"
       - name: transfers
         config:
-          external_location: "read_parquet('raw/*_transfers.parquet')"
+          external_location: "read_parquet('raw/{{ target.name }}/*_transfers.parquet')"
