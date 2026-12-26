@@ -3,8 +3,8 @@ transactpype:
   outputs:
     dev:
       type: duckdb
-      path: transactpype_dev.duckdb
+      path: dev.duckdb
       schema: dbt_bartosz
     prod:
       type: duckdb
-      path: transactpype.duckdb
+      path: prod.duckdb
