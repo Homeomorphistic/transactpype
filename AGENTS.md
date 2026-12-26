@@ -1,16 +1,35 @@
-## Project in one paragraph
-dbt modeling layer that turns already-loaded family expenses data
-(DuckDB) into a clean, tested analytical model. **Hard boundary:
-transform-only.** Extraction/loading and dashboards are separate
-projects — never do either here.
+# AGENTS.md
 
-## Constitution (specs/) — read on trigger, not every task
-- `specs/mission.md` — read before any scope decision: new layers,
-  new dependencies, anything touching the E/L or dashboard boundary.
-- `specs/tech-stack.md` — read before changing tools or versions.
-- `specs/roadmap.md` — read before starting any new task; work only
-  in the current phase.
-- Per feature: `specs/<feature>/requirements.md`, `plan.md`,
-  `validation.md` must exist and be approved before any code.
+## Project
+dbt v2 modeling layer for our household transactions, used for budgeting.
+Transforms raw Parquet exports into a clean, tested analytical model in a
+single DuckDB file (`transactpype.duckdb`). Transform-only: no dashboards.
 
-specs/ is authoritative, on conflict, update AGENTS.md to match specs/.
+## Goal
+A trusted monthly spending report for the family, with a model solid enough
+to build cashflow prediction on later. Layers: staging → intermediate → marts.
+
+## Setup
+- dbt v2 installed globally (`dbt`), DuckDB adapter built in; system DuckDB
+  driver installed via `dbc` (needed to read Parquet).
+- Run from the repo root: `dbt build`, `dbt parse`, etc.
+
+## Layout & data flow
+- `landing/` — xlsx/CSV exports (git-ignored)
+- `sql/` — loading scripts: landing → `raw/*.parquet` (git-ignored)
+- `models/staging/` — views reading `raw/` via dbt external sources
+  (`_sources.yaml`, `_staging.yaml` for tests)
+- `models/marts/` — `fct_*` / `dim_*`
+
+Sources: `mobile_app` (expenses, incomes, transfers; Polish column headers)
+and `legacy_budget` (transactions; Google Sheets export), read with
+`read_parquet('raw/*_<table>.parquet')`.
+
+## Conventions
+- Model naming: `<layer>_<source>__<entity>` (e.g. `stg_mobile_app__expenses`).
+- SQL: lowercase, two CTEs `source` → `staged`; Polish formats normalized in
+  SQL (`replace(amount, ',', '.')`, `nullif(trim(...), '')`, `_loaded_at` →
+  `loaded_at`).
+- Built-in generic tests only (`not_null`, `unique`, `accepted_values`); no
+  dbt-utils.
+- Never modify files in `landing/` or `raw/`.
